@@ -3,16 +3,8 @@ from machine import I2C, Pin
 from I2C_LCD import I2cLcd
 import dht, utime, network, urequests
 
-SSID     = 'YOUR_WIFI_NAME' # Enter your WiFi SSID
-PASSWORD = 'YOUR_WIFI_PASSWORD' # Enter your WiFi password
+from config import INFLUX_TOKEN, INFLUX_URL, PASSWORD, SSID, room, sensor_id
 
-# Set your room and sensor_id
-room = "livingroom"
-sensor_id = "esp32_01"
-
-# InfluxDB Cloud Info
-INFLUX_URL = "https://us-east-1-1.aws.cloud2.influxdata.com/api/v2/write?org=YOUR_ORG&bucket=YOUR_BUCKET&precision=s"
-INFLUX_TOKEN = "YOUR_INFLUXDB_TOKEN"
 headers = {
     "Authorization": "Token " + INFLUX_TOKEN,
     "Content-Type": "text/plain"
